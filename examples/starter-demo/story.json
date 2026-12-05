@@ -1,19 +1,24 @@
 {
   "title": "多Agent自动剪辑入门示例",
   "brand": "AI 实战自动剪辑",
+  "theme": "ivory-editorial",
+  "showProgress": true,
   "bgm": "assets/bgm_demo.wav",
   "cover": {
-    "topPill": "AI 自动剪辑 · 开源工作流",
-    "line1": "给 Agent 一句话",
-    "line2": "自动排分镜＋加字幕",
+    "style": "ivory-editorial",
+    "topPill": "AI 自动剪辑 · 6 套动态主题",
+    "line1": "告别千篇一律黑金框",
+    "line2": "按选题自动切换画风",
     "line3": "30 秒跑出竖屏样片",
-    "statLeft": "4 套免费入门组件",
+    "statLeft": "6 套主题 × 无框排版",
     "statRight": "gongxinge.pages.dev"
   },
   "segments": [
     {
       "id": "opening",
       "component": "hero_profile",
+      "progressTag": "开场",
+      "surface": "clean",
       "data": {
         "badgeTop": "开源入门示例 · AUTO CUT",
         "title": "AI 自动剪辑：告别手动逐帧对字幕",
@@ -27,6 +32,8 @@
     {
       "id": "brand",
       "component": "brand_card",
+      "progressTag": "主题引擎",
+      "surface": "clean",
       "sfx": "open",
       "data": {
         "brandTitle": "AI 自动剪辑工作流",
@@ -41,6 +48,8 @@
     {
       "id": "flow",
       "component": "mechanism_flow",
+      "progressTag": "流程",
+      "surface": "paper",
       "data": {
         "chapterTitle": "三步跑通自动剪辑",
         "chapterEn": "STARTER PIPELINE",
@@ -59,6 +68,8 @@
     {
       "id": "outro",
       "component": "ab_vote_outro",
+      "progressTag": "互动",
+      "surface": "card",
       "sfx": "close",
       "data": {
         "tag": "开源反馈 · VOTE",

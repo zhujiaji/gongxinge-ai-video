@@ -7,7 +7,7 @@
     "assets": "node assets/generate-assets.mjs",
     "demo:preview": "node engine/render-deck.mjs --project examples/starter-demo --preview",
     "demo:render": "node engine/render-deck.mjs --project examples/starter-demo",
-    "demo:cover": "node engine/render-cover.mjs --project examples/starter-demo --style dark-gold"
+    "demo:cover": "node engine/render-cover.mjs --project examples/starter-demo"
   },
   "dependencies": {
     "gsap": "^3.12.7",

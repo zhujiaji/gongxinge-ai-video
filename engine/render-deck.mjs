@@ -9,6 +9,38 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LIB_ROOT = path.resolve(__dirname, "..");
 const CATALOG = JSON.parse(fs.readFileSync(path.join(LIB_ROOT, "catalog.starter.json"), "utf8"));
 const VALID_COMPONENTS = new Set(CATALOG.components.map((c) => c.id));
+const VALID_THEMES = new Set([
+  "ivory-editorial",
+  "cyber-cyan",
+  "blueprint-amber",
+  "crimson-finance",
+  "warm-daylight",
+  "obsidian-gold",
+]);
+
+function resolveStoryTheme(story) {
+  const raw = String(story.theme || "auto").trim();
+  if (raw && raw !== "auto" && VALID_THEMES.has(raw)) return raw;
+  const blob = [story.title || "", ...(Array.isArray(story.tags) ? story.tags : []), story.segments?.[0]?.data?.title || ""]
+    .join(" ")
+    .toLowerCase();
+  if (/财报|ipo|股市|暴跌|破发|反转|危机|金融/.test(blob)) return "crimson-finance";
+  if (/盘点|汇总|大事|榜单|合集|月报|一次看完|测评|对比/.test(blob)) return "ivory-editorial";
+  if (/代码|编程|agent|codex|github|skill|部署|工作流|自动化|api|脚本|剪辑/.test(blob)) return "cyber-cyan";
+  if (/电路|芯片|架构|原理|硬件|引擎|工程/.test(blob)) return "blueprint-amber";
+  if (/日记|故事|经历|心得|副业|日常/.test(blob)) return "warm-daylight";
+  const rotate = ["ivory-editorial", "cyber-cyan", "warm-daylight"];
+  const hash = [...blob].reduce((s, ch) => s + ch.charCodeAt(0), 0);
+  return rotate[hash % rotate.length];
+}
+
+function autoSurface(seg, idx, theme) {
+  if (seg.surface && seg.surface !== "auto") return seg.surface;
+  if (seg.component === "brand_card") return idx % 2 === 1 ? "clean" : "card";
+  if (seg.component === "mechanism_flow") return idx % 2 === 0 ? "paper" : "clean";
+  return theme === "ivory-editorial" || theme === "warm-daylight" ? "paper" : "card";
+}
+
 const FPS = 30;
 
 function findChrome() {
@@ -50,6 +82,10 @@ function runStageGateChecks(story) {
   if (!Array.isArray(story.segments) || story.segments.length === 0) {
     throw new Error("[Stage Gate] story.json 必须包含非空 segments 数组。");
   }
+  if (story.theme && story.theme !== "auto" && !VALID_THEMES.has(story.theme)) {
+    throw new Error(`[Stage Gate] 未知主题 story.theme='${story.theme}'，可选：${[...VALID_THEMES].join(", ")}`);
+  }
+  const theme = resolveStoryTheme(story);
   let prevComp = null;
   story.segments.forEach((seg, idx) => {
     if (!VALID_COMPONENTS.has(seg.component)) {
@@ -62,7 +98,8 @@ function runStageGateChecks(story) {
     }
     prevComp = seg.component;
   });
-  console.log(`[Stage Gate] 组件合规与节奏校验通过（共 ${story.segments.length} 段）。`);
+  console.log(`[Stage Gate] 主题 '${theme}' 与组件节奏校验通过（共 ${story.segments.length} 段）。`);
+  return theme;
 }
 
 function probeDuration(file) {
@@ -173,6 +210,8 @@ function buildTimeline(story, projectDir) {
   const scheduled = [];
   let cursor = 0;
   const bgmPath = story.bgm === "none" ? null : resolveMediaPath(story.bgm || "assets/bgm_demo.wav", projectDir);
+  const theme = resolveStoryTheme(story);
+  const totalSteps = story.segments.length;
 
   story.segments.forEach((seg, idx) => {
     const lead = typeof seg.lead === "number" ? seg.lead : 0.12;
@@ -225,13 +264,26 @@ function buildTimeline(story, projectDir) {
       frameDir,
       framePattern: `${frameDir}/frame_%05d.jpg`,
       bgImage,
+      surface: autoSurface(seg, idx, theme),
+      stepIndex: idx + 1,
+      totalSteps,
+      progressTag: seg.progressTag || "",
       data,
       captions,
     });
     cursor += dur;
   });
 
-  return { title: story.title, brand: story.brand || "AI 实战自动剪辑", bgm: bgmPath, totalDuration: cursor, totalFrames: Math.round(cursor * FPS), segments: scheduled };
+  return {
+    title: story.title,
+    brand: story.brand || "AI 实战自动剪辑",
+    theme,
+    showProgress: story.showProgress !== false,
+    bgm: bgmPath,
+    totalDuration: cursor,
+    totalFrames: Math.round(cursor * FPS),
+    segments: scheduled,
+  };
 }
 
 async function launchChromeCDP(port = 9243) {
@@ -314,7 +366,15 @@ async function main() {
     const loaded = cdp.once("Page.loadEventFired");
     await cdp.send("Page.navigate", { url: pathToFileURL(stagedHtml).href });
     await loaded;
-    await evalJs(cdp, `document.fonts.ready.then(() => window.__initDeck(${JSON.stringify(timeline.segments)}, ${JSON.stringify(timeline.brand)}))`);
+    await evalJs(
+      cdp,
+      `document.fonts.ready.then(() => window.__initDeck(${JSON.stringify({
+        theme: timeline.theme,
+        brand: timeline.brand,
+        showProgress: timeline.showProgress,
+        segments: timeline.segments,
+      })}))`
+    );
 
     if (preview) {
       const stills = [];

@@ -1,13 +1,27 @@
 {
-  "version": "1.0.0-starter",
+  "version": "1.1.0-starter",
   "brand": "AI 实战自动剪辑（开源入门版）",
   "homepage": "https://gongxinge.pages.dev",
   "canvas": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "theme": "black-gold-slate"
+    "theme": "auto"
   },
+  "themes": [
+    "ivory-editorial (极简白昼研报风)",
+    "cyber-cyan (极客青蓝终端风)",
+    "blueprint-amber (暖纸工程图风)",
+    "crimson-finance (红白商业新闻风)",
+    "warm-daylight (暖阳奶咖日记风)",
+    "obsidian-gold (经典黑金风·仅备选)"
+  ],
+  "surface_modes": [
+    "auto (每段自动轮换，避免审美疲劳)",
+    "clean (无边框通透排版)",
+    "paper (亮白/暖纸实体纸张卡)",
+    "card (单层轻边框卡片)"
+  ],
   "components": [
     {
       "id": "hero_profile",

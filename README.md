@@ -13,13 +13,13 @@
 
 这是我在日常制作 AI 实战短视频中沉淀下来的 **多 Agent 自动剪辑核心引擎与标准 Skill**（开源入门版）。
 
-不需要复杂的剪辑软件工程或昂贵云渲染——你只需要给 Codex / Antigravity / Claude Code 一份口播思路或参考链接，AI 读取 [`skills/ai-auto-cut/SKILL.md`](skills/ai-auto-cut/SKILL.md) 后会自动完成：
+不再千篇一律只用"暗黑背景＋金字边框盒"——引擎内置 **6 套自适应主题皮肤**（`ivory-editorial` 极简白昼研报 / `cyber-cyan` 极客青蓝 / `blueprint-amber` 暖纸工程 / `crimson-finance` 红白金融 / `warm-daylight` 暖阳日记 / `obsidian-gold` 黑金商业），支持无框通透 `clean` / 实体纸卡 `paper` 混排与顶部进度条，根据标题和内容自动切换画风：
 
 1. **参考视频转写拆解**（`engine/transcribe.py` 本机 Whisper 免费生成时间码逐字稿）
-2. **结构化分镜规划**（`story.json` + 自动防重复组件与字幕遮挡门禁校验）
-3. **无头浏览器逐帧渲染**（Chrome CDP + GSAP 30fps 黑金竖屏画布）
+2. **结构化分镜规划**（`story.json` + 自动匹配主题、防重复组件与字幕遮挡门禁校验）
+3. **无头浏览器逐帧渲染**（Chrome CDP + GSAP 30fps 多主题竖屏画布）
 4. **三轨混音合成与质检**（人声/BGM 自动侧链闪避 `sidechaincompress` + 峰值限幅 + `verify-deck.ps1` 12 帧抽检）
-5. **一键封面导出**（`engine/render-cover.mjs`）
+5. **主题联动封面导出**（`engine/render-cover.mjs`）
 
 ---
 
