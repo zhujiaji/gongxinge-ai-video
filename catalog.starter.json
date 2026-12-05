@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0-starter",
+  "brand": "AI 实战自动剪辑（开源入门版）",
+  "homepage": "https://gongxinge.pages.dev",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "theme": "black-gold-slate"
+  },
+  "components": [
+    {
+      "id": "hero_profile",
+      "name": "人物/主题开场卡",
+      "tier": "free",
+      "when_to_use": "视频前 4-7 秒开场，建立主题、核心反差与第一眼吸引力。",
+      "required_fields": ["badgeTop", "title", "subtitle", "highlightBadge"],
+      "optional_fields": ["portraitUrl"]
+    },
+    {
+      "id": "brand_card",
+      "name": "品牌名片过渡卡",
+      "tier": "free",
+      "when_to_use": "抛出钩子后用 2-4 秒过渡切换到正文内容，展示工作流/频道标识。",
+      "required_fields": ["brandTitle", "headline", "pills"],
+      "optional_fields": ["subline"]
+    },
+    {
+      "id": "mechanism_flow",
+      "name": "机理流程步进卡",
+      "tier": "free",
+      "when_to_use": "拆解 2-4 步连续工作流、操作路径或底层逻辑。",
+      "required_fields": ["chapterTitle", "chapterEn", "flowTitle", "flowSub", "steps"],
+      "optional_fields": ["source"]
+    },
+    {
+      "id": "ab_vote_outro",
+      "name": "评论区 A/B 投票互动尾卡",
+      "tier": "free",
+      "when_to_use": "视频结尾抛出二选一开放问题引导评论互动，并收束引导关注/领取资料。",
+      "required_fields": ["tag", "question", "optionA", "optionB", "ctaPrompt"],
+      "optional_fields": ["outroNote"]
+    }
+  ],
+  "pro_components_note": "完整 12+ 进阶组件（paradox_cards 双卡冲突、line_compare 双线增长图、bar_growth 逐柱增长图、timeline_steps 竖向时间轴、quote_highlight 语录高亮、myth_vs_truth 红叉反转、camera_presenter 真人出镜锁帧口播与 video_showcase B-roll 画中画）及千帆工作台配套见 https://gongxinge.pages.dev"
+}

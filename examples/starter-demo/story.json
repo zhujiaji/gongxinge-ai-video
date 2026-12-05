@@ -1,0 +1,76 @@
+{
+  "title": "多Agent自动剪辑入门示例",
+  "brand": "AI 实战自动剪辑",
+  "bgm": "assets/bgm_demo.wav",
+  "cover": {
+    "topPill": "AI 自动剪辑 · 开源工作流",
+    "line1": "给 Agent 一句话",
+    "line2": "自动排分镜＋加字幕",
+    "line3": "30 秒跑出竖屏样片",
+    "statLeft": "4 套免费入门组件",
+    "statRight": "gongxinge.pages.dev"
+  },
+  "segments": [
+    {
+      "id": "opening",
+      "component": "hero_profile",
+      "data": {
+        "badgeTop": "开源入门示例 · AUTO CUT",
+        "title": "AI 自动剪辑：告别手动逐帧对字幕",
+        "subtitle": "CHROME CDP + GSAP + FFMPEG",
+        "highlightBadge": "一条命令跑出竖屏成片"
+      },
+      "captions": [
+        { "text": "写好文案就能自动合成竖屏动态视频", "spoken": "只要准备好一份结构化口播脚本，这套开源流程就能帮你自动渲染动态画面并合成字幕。" }
+      ]
+    },
+    {
+      "id": "brand",
+      "component": "brand_card",
+      "sfx": "open",
+      "data": {
+        "brandTitle": "AI 自动剪辑工作流",
+        "headline": "入门版 4 大核心环节",
+        "pills": ["Skill 编排", "门禁预检", "侧链混音"],
+        "subline": "完整 12+ 进阶组件库见 gongxinge.pages.dev"
+      },
+      "captions": [
+        { "text": "通过标准 Skill 让不同 AI 自动配合", "spoken": "通过内置的 Skill 规范，主控模型负责写稿配组件，执行脚本负责预检和出片。" }
+      ]
+    },
+    {
+      "id": "flow",
+      "component": "mechanism_flow",
+      "data": {
+        "chapterTitle": "三步跑通自动剪辑",
+        "chapterEn": "STARTER PIPELINE",
+        "flowTitle": "从文本到 1080×1920 成片",
+        "flowSub": "STARTER ENGINE",
+        "steps": [
+          { "title": "1. AI 产出 story.json", "desc": "按八段结构选好不重复组件并配好字幕口播", "highlight": true },
+          { "title": "2. 跑 --preview 门禁预检", "desc": "无头浏览器核验文字绝不遮挡字幕区，先看拼图再出片", "highlight": false },
+          { "title": "3. FFmpeg 自动混音质检", "desc": "BGM 自动避让人声，导出 H.264 竖屏 MP4 并抽帧验收", "highlight": false }
+        ]
+      },
+      "captions": [
+        { "text": "先看预检拼图再导出最终 MP4", "spoken": "第一步写好故事脚本，第二步用预检命令确认版面无误，第三步自动混音合成成片。" }
+      ]
+    },
+    {
+      "id": "outro",
+      "component": "ab_vote_outro",
+      "sfx": "close",
+      "data": {
+        "tag": "开源反馈 · VOTE",
+        "question": "这套工具你最先想用在哪类视频？",
+        "optionA": { "title": "A · AI 工具清单与教程", "desc": "高密度步骤卡 + 自动化配音出片" },
+        "optionB": { "title": "B · 工作流与案例复盘", "desc": "结构拆解 + 评论区互动投票" },
+        "ctaPrompt": "完整进阶组件库与工作台见 gongxinge.pages.dev",
+        "outroNote": "MIT 开源入门引擎 · 欢迎 Star"
+      },
+      "captions": [
+        { "text": "欢迎去官网体验更多进阶组件与实战工作台", "spoken": "如果你需要数据折线、真人口型锁帧或全套定制服务，欢迎去官网了解详情。" }
+      ]
+    }
+  ]
+}

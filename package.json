@@ -1,0 +1,18 @@
+{
+  "name": "gongxinge-ai-video",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "攻心哥 AI 实战｜多 Agent 自动剪辑工作流与开源竖屏视频组件引擎（Chrome CDP + GSAP + FFmpeg + AI Skill）",
+  "scripts": {
+    "assets": "node assets/generate-assets.mjs",
+    "demo:preview": "node engine/render-deck.mjs --project examples/starter-demo --preview",
+    "demo:render": "node engine/render-deck.mjs --project examples/starter-demo",
+    "demo:cover": "node engine/render-cover.mjs --project examples/starter-demo --style dark-gold"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "ws": "^8.18.0"
+  },
+  "license": "MIT",
+  "homepage": "https://gongxinge.pages.dev"
+}
